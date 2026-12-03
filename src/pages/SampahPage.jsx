@@ -2,7 +2,11 @@ import { useContext, useState, useEffect } from "react";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { DocumentContext } from "../context/DocumentContext";
 import { KonfirmasiContext } from "../context/KonfirmasiContext";
-import { FaTrashAlt, FaSearch, FaUndo } from "react-icons/fa";
+import {
+  FiRotateCcw,
+  FiSearch,
+  FiTrash2,
+} from "react-icons/fi";
 
 const ADMIN_UID = "By09HK5iw3dS8yBZ1OmMotw1TJC3";
 
@@ -111,7 +115,7 @@ function SampahPage() {
           </label>
 
           <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-            <FaSearch className="text-blue-400 shrink-0" />
+            <FiSearch className="text-blue-400 shrink-0" />
 
             <input
               type="text"
@@ -187,7 +191,7 @@ function SampahPage() {
                       onClick={() => handlePulihkan(doc)}
                       className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition flex items-center gap-2"
                     >
-                      <FaUndo size={12} />
+                      <FiRotateCcw size={12} />
                       Pulihkan
                     </button>
 
@@ -196,7 +200,7 @@ function SampahPage() {
                         onClick={() => handleHapusPermanen(doc)}
                         className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition flex items-center gap-2"
                       >
-                        <FaTrashAlt size={12} />
+                        <FiTrash2 size={12} />
                         Hapus Permanen
                       </button>
                     )}

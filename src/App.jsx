@@ -8,15 +8,15 @@ import {
 } from "react-router-dom";
 
 import {
-  FaHome,
-  FaUpload,
-  FaFolderOpen,
-  FaTrashAlt,
-  FaBars,
-  FaMoon,
-  FaSun,
-  FaTimes,
-} from "react-icons/fa";
+  FiFolder,
+  FiHome,
+  FiMenu,
+  FiMoon,
+  FiSun,
+  FiTrash2,
+  FiUpload,
+  FiX,
+} from "react-icons/fi";
 
 import { useState, useEffect, useRef, useContext } from "react";
 
@@ -308,7 +308,7 @@ function Layout() {
           className="p-2 rounded-lg hover:bg-white/15 active:scale-95 transition"
           aria-label="Buka menu"
         >
-          <FaBars size={20} />
+          <FiMenu size={20} />
         </button>
 
         <span className="font-bold text-lg">
@@ -324,7 +324,7 @@ function Layout() {
           className="p-2 rounded-lg hover:bg-white/15 active:scale-95 transition"
           aria-label={gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
         >
-          {gelap ? <FaSun size={18} /> : <FaMoon size={18} />}
+          {gelap ? <FiSun size={18} /> : <FiMoon size={18} />}
         </button>
       </div>
 
@@ -365,22 +365,22 @@ function Layout() {
         <div className="space-y-4 flex-1">
 
           <NavLink to="/dashboard" className={menuClass}>
-            <FaHome />
+            <FiHome />
             Dashboard
           </NavLink>
 
           <NavLink to="/upload" className={menuClass}>
-            <FaUpload />
+            <FiUpload />
             Upload Dokumen
           </NavLink>
 
           <NavLink to="/arsip" className={menuClass}>
-            <FaFolderOpen />
+            <FiFolder />
             Arsip
           </NavLink>
 
           <NavLink to="/sampah" className={menuClass}>
-            <FaTrashAlt />
+            <FiTrash2 />
             Sampah
             {sampah.length > 0 && (
               <span className="ml-auto min-w-[1.5rem] text-center text-xs font-semibold bg-red-500 text-white rounded-full px-2 py-0.5">
@@ -396,7 +396,7 @@ function Layout() {
           onClick={toggleTema}
           className="mt-4 mb-2 w-full flex items-center gap-3 p-3 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 transition-all duration-200"
         >
-          {gelap ? <FaSun /> : <FaMoon />}
+          {gelap ? <FiSun /> : <FiMoon />}
           <span className="text-sm font-medium">
             {gelap ? "Mode Terang" : "Mode Gelap"}
           </span>
@@ -588,7 +588,7 @@ function Layout() {
               className="absolute top-2.5 right-2.5 p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 active:scale-95 transition"
               aria-label="Tutup"
             >
-              <FaTimes size={14} />
+              <FiX size={14} />
             </button>
           </div>
         </div>

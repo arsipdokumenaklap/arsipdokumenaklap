@@ -1,15 +1,13 @@
 import { useState, useContext, useRef } from "react";
 import {
-  FaCloudUploadAlt,
-  FaFilePdf,
-  FaFileWord,
-  FaFileExcel,
-  FaFilePowerpoint,
-  FaFileAlt,
-  FaFileSignature,
-  FaChevronDown,
-  FaCheckCircle,
-} from "react-icons/fa";
+  FiCheckCircle,
+  FiChevronDown,
+  FiEdit3,
+  FiFileText,
+  FiGrid,
+  FiMonitor,
+  FiUploadCloud,
+} from "react-icons/fi";
 import { DocumentContext } from "../context/DocumentContext";
 import { KonfirmasiContext } from "../context/KonfirmasiContext";
 import { UploadContext } from "../context/UploadContext";
@@ -29,10 +27,10 @@ const JENIS_SURAT = [
 ];
 
 const JENIS_FILE = [
-  { label: "PDF", accept: ".pdf", icon: FaFilePdf, warna: "text-red-500" },
-  { label: "Word", accept: ".doc,.docx", icon: FaFileWord, warna: "text-blue-500" },
-  { label: "Excel", accept: ".xls,.xlsx", icon: FaFileExcel, warna: "text-green-600" },
-  { label: "PowerPoint", accept: ".ppt,.pptx", icon: FaFilePowerpoint, warna: "text-orange-500" },
+  { label: "PDF", accept: ".pdf", icon: FiFileText, warna: "text-red-500" },
+  { label: "Word", accept: ".doc,.docx", icon: FiFileText, warna: "text-blue-500" },
+  { label: "Excel", accept: ".xls,.xlsx", icon: FiGrid, warna: "text-green-600" },
+  { label: "PowerPoint", accept: ".ppt,.pptx", icon: FiMonitor, warna: "text-orange-500" },
 ];
 
 const SEMUA_FORMAT = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx";
@@ -68,7 +66,7 @@ function SelectField({ icon: Icon, iconClass = "text-blue-400", children, ...pro
       >
         {children}
       </select>
-      <FaChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
+      <FiChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
     </div>
   );
 }
@@ -103,7 +101,7 @@ function UploadPage() {
   const [sedangDrag, setSedangDrag] = useState(false);
 
   const jenisFileTerpilih = JENIS_FILE.find((j) => j.label === jenisFile);
-  const IkonJenisFile = jenisFileTerpilih?.icon || FaFileAlt;
+  const IkonJenisFile = jenisFileTerpilih?.icon || FiFileText;
   const warnaIkonJenisFile = jenisFileTerpilih?.warna || "text-blue-400";
 
   const cekFile = (file) => {
@@ -222,7 +220,7 @@ function UploadPage() {
               </label>
 
               <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-                <FaFileSignature className="text-blue-400 shrink-0" />
+                <FiEdit3 className="text-blue-400 shrink-0" />
                 <input
                   type="text"
                   placeholder="isi nama surat nya ya kakaks..."
@@ -245,7 +243,7 @@ function UploadPage() {
                 </label>
 
                 <SelectField
-                  icon={FaFileAlt}
+                  icon={FiFileText}
                   value={jenisSurat}
                   onChange={(e) => setJenisSurat(e.target.value)}
                 >
@@ -328,7 +326,7 @@ function UploadPage() {
               style={{ "--wm-terang": watermarkTahun(tahun, "37,99,235", 0.2), "--wm-gelap": watermarkTahun(tahun, "165,180,252", 0.22) }}
             />
 
-            <FaCloudUploadAlt
+            <FiUploadCloud
               size={64}
               className={`mx-auto text-blue-500 transition-transform duration-200 ${
                 sedangDrag ? "-translate-y-1 scale-110" : ""
@@ -372,7 +370,7 @@ function UploadPage() {
 
             {selectedFile && (
               <div className="anim-naik mt-5 inline-flex items-center gap-2 bg-green-50 text-green-700 font-medium px-4 py-2 rounded-lg text-sm max-w-full">
-                <FaCheckCircle className="shrink-0" />
+                <FiCheckCircle className="shrink-0" />
                 <span className="truncate">
                   File dipilih: {selectedFile.name}
                   {jenisSurat && ` — ${jenisSurat}`}
@@ -402,7 +400,7 @@ function UploadPage() {
             <ul className="space-y-3 text-gray-600">
               {INFO_UPLOAD.map((teks) => (
                 <li key={teks} className="flex items-start gap-3">
-                  <FaCheckCircle className="text-green-500 mt-1 shrink-0" />
+                  <FiCheckCircle className="text-green-500 mt-1 shrink-0" />
                   <span>{teks}</span>
                 </li>
               ))}

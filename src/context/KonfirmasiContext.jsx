@@ -1,13 +1,13 @@
 import { createContext, useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import {
-  FaTrashAlt,
-  FaExclamationTriangle,
-  FaQuestionCircle,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaInfoCircle,
-} from "react-icons/fa";
+  FiAlertTriangle,
+  FiCheckCircle,
+  FiHelpCircle,
+  FiInfo,
+  FiTrash2,
+  FiXCircle,
+} from "react-icons/fi";
 
 // Dialog konfirmasi buatan sendiri, pengganti window.confirm bawaan browser.
 //
@@ -38,13 +38,13 @@ cadangan.info = (judul, pesan) => {
 export const KonfirmasiContext = createContext(cadangan);
 
 const TIPE = {
-  sampah: { ikon: FaTrashAlt, kelas: "sampah" },
-  bahaya: { ikon: FaExclamationTriangle, kelas: "bahaya" },
-  tanya: { ikon: FaQuestionCircle, kelas: "info" },
-  peringatan: { ikon: FaExclamationTriangle, kelas: "peringatan" },
-  sukses: { ikon: FaCheckCircle, kelas: "sukses" },
-  galat: { ikon: FaTimesCircle, kelas: "bahaya" },
-  info: { ikon: FaInfoCircle, kelas: "info" },
+  sampah: { ikon: FiTrash2, kelas: "sampah" },
+  bahaya: { ikon: FiAlertTriangle, kelas: "bahaya" },
+  tanya: { ikon: FiHelpCircle, kelas: "info" },
+  peringatan: { ikon: FiAlertTriangle, kelas: "peringatan" },
+  sukses: { ikon: FiCheckCircle, kelas: "sukses" },
+  galat: { ikon: FiXCircle, kelas: "bahaya" },
+  info: { ikon: FiInfo, kelas: "info" },
 };
 
 export function KonfirmasiProvider({ children }) {
@@ -210,41 +210,32 @@ export function KonfirmasiProvider({ children }) {
               .kd-sukses .kd-ikon { background: #dcfce7; color: #16a34a; }
               .kd-sukses .kd-btn-ya { background: linear-gradient(135deg, #22c55e, #16a34a); }
 
-              /* ===== mode gelap bergaya neon ===== */
-              .dark .kd-latar { background: rgba(2, 3, 12, 0.72); }
+              /* ===== mode gelap: datar, tanpa cahaya ===== */
+              .dark .kd-latar { background: rgba(3, 6, 10, 0.72); }
               .dark .kd-kartu {
-                background: linear-gradient(145deg, #141c44, #080c20);
-                color: #cdd5ff;
+                background: #111821;
+                color: #cfd7e3;
                 border-color: transparent;
+                box-shadow: 0 0 0 1px #263243, 0 18px 40px rgba(0, 0, 0, 0.5);
               }
-              .dark .kd-judul { color: #f5f7ff; }
-              .dark .kd-pesan { color: #b6c0ee; }
-              .dark .kd-detail { background: #070b22; border-color: rgba(99, 112, 255, 0.4); color: #e6eaff; }
-              .dark .kd-catatan { color: #8f9bd3; }
-              .dark .kd-btn-batal { background: rgba(99, 102, 241, 0.16); color: #cdd5ff; box-shadow: inset 0 0 0 1px rgba(99, 130, 255, 0.4); }
-              .dark .kd-btn-batal:hover { background: rgba(99, 102, 241, 0.30); }
+              .dark .kd-judul { color: #f3f6fa; }
+              .dark .kd-pesan { color: #b4c0d2; }
+              .dark .kd-detail { background: #0c121a; border-color: #1f2a37; color: #e5e9f0; }
+              .dark .kd-catatan { color: #8a9ab0; }
+              .dark .kd-btn-batal { background: #1a2330; color: #cfd7e3; box-shadow: none; }
+              .dark .kd-btn-batal:hover { background: #222d3d; }
 
-              .dark .kd-sampah .kd-kartu, .dark .kd-sampah.kd-kartu {
-                box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.6), 0 0 38px rgba(249, 115, 22, 0.32);
-              }
-              .dark .kd-sampah .kd-ikon { background: rgba(249, 115, 22, 0.18); color: #fdba74; box-shadow: 0 0 20px rgba(249, 115, 22, 0.55); }
-              .dark .kd-sampah .kd-btn-ya { box-shadow: 0 0 18px rgba(249, 115, 22, 0.6); }
+              .dark .kd-sampah .kd-ikon { background: rgba(249, 115, 22, 0.16); color: #fdba74; }
+              .dark .kd-bahaya .kd-ikon { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+              .dark .kd-info .kd-ikon { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+              .dark .kd-peringatan .kd-ikon { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+              .dark .kd-sukses .kd-ikon { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
 
-              .dark .kd-bahaya.kd-kartu { box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.65), 0 0 40px rgba(244, 63, 94, 0.36); }
-              .dark .kd-bahaya .kd-ikon { background: rgba(244, 63, 94, 0.18); color: #fda4af; box-shadow: 0 0 20px rgba(244, 63, 94, 0.6); }
-              .dark .kd-bahaya .kd-btn-ya { box-shadow: 0 0 18px rgba(244, 63, 94, 0.65); }
-
-              .dark .kd-info.kd-kartu { box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.65), 0 0 40px rgba(99, 102, 241, 0.4); }
-              .dark .kd-info .kd-ikon { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
-              .dark .kd-info .kd-btn-ya { box-shadow: 0 0 18px rgba(99, 102, 241, 0.65); }
-
-              .dark .kd-peringatan.kd-kartu { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.6), 0 0 38px rgba(245, 158, 11, 0.32); }
-              .dark .kd-peringatan .kd-ikon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; box-shadow: 0 0 20px rgba(245, 158, 11, 0.55); }
-              .dark .kd-peringatan .kd-btn-ya { box-shadow: 0 0 18px rgba(245, 158, 11, 0.6); }
-
-              .dark .kd-sukses.kd-kartu { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.6), 0 0 38px rgba(16, 185, 129, 0.32); }
-              .dark .kd-sukses .kd-ikon { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; box-shadow: 0 0 20px rgba(16, 185, 129, 0.55); }
-              .dark .kd-sukses .kd-btn-ya { box-shadow: 0 0 18px rgba(16, 185, 129, 0.6); }
+              .dark .kd-sampah .kd-btn-ya { background: #d9701f; }
+              .dark .kd-bahaya .kd-btn-ya { background: #d84a5f; }
+              .dark .kd-info .kd-btn-ya { background: #2f6fe0; }
+              .dark .kd-peringatan .kd-btn-ya { background: #c98a12; }
+              .dark .kd-sukses .kd-btn-ya { background: #1f9d6a; }
 
               @media (prefers-reduced-motion: reduce) {
                 .kd-latar, .kd-kartu, .kd-ikon svg { animation: none; }

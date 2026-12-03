@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect, useContext } from "react";
 import { createPortal } from "react-dom";
-import { FaCalendarAlt, FaChevronDown, FaCheck } from "react-icons/fa";
+import {
+  FiCalendar,
+  FiCheck,
+  FiChevronDown,
+} from "react-icons/fi";
 import { TahunContext } from "../context/TahunContext";
 
 // Pilihan Tahun Anggaran: hanya 5 baris yang tampak, sisanya digulir.
@@ -148,18 +152,14 @@ function PilihTahun({ varian = "sidebar" }) {
         .pt-item.aktif { background: #eff6ff; }
         .pt-item.terpilih { color: #1d4ed8; font-weight: 600; }
         .dark .pt-daftar {
-          background: #0b1030;
-          border-color: rgba(99, 112, 255, 0.6);
-          box-shadow: 0 0 0 1px rgba(99, 112, 255, 0.25), 0 0 26px rgba(79, 70, 229, 0.45);
-          scrollbar-color: #6366f1 transparent;
+          background: #111821;
+          border-color: #263243;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+          scrollbar-color: #2a3646 transparent;
         }
-        .dark .pt-item { color: #cdd5ff; }
-        .dark .pt-item.aktif { background: rgba(99, 102, 241, 0.2); }
-        .dark .pt-item.terpilih {
-          color: #67e8f9;
-          background: linear-gradient(90deg, rgba(37, 99, 235, 0.3), rgba(124, 58, 237, 0.25));
-          box-shadow: inset 0 0 0 1px rgba(110, 140, 255, 0.5);
-        }
+        .dark .pt-item { color: #cfd7e3; }
+        .dark .pt-item.aktif { background: #1a2431; }
+        .dark .pt-item.terpilih { color: #9cc3ff; background: #1a2431; box-shadow: none; }
       `}</style>
 
       <button
@@ -179,18 +179,18 @@ function PilihTahun({ varian = "sidebar" }) {
         {topbar ? (
           <>
             <span>TA {tahun}</span>
-            <FaChevronDown
+            <FiChevronDown
               className={`text-[10px] transition-transform duration-200 ${buka ? "rotate-180" : ""}`}
             />
           </>
         ) : (
           <>
-            <FaCalendarAlt className="text-white shrink-0" />
+            <FiCalendar className="text-white shrink-0" />
             <span className="leading-tight flex-1">
               <span className="block text-xs text-blue-100">Tahun Anggaran</span>
               <span className="block font-bold text-lg">{tahun}</span>
             </span>
-            <FaChevronDown
+            <FiChevronDown
               className={`text-xs text-blue-100 shrink-0 transition-transform duration-200 ${
                 buka ? "rotate-180" : ""
               }`}
@@ -225,7 +225,7 @@ function PilihTahun({ varian = "sidebar" }) {
                   className={`pt-item ${terpilih ? "terpilih" : ""} ${i === aktif ? "aktif" : ""}`}
                 >
                   <span>{t}</span>
-                  {terpilih && <FaCheck className="text-xs" />}
+                  {terpilih && <FiCheck className="text-xs" />}
                 </li>
               );
             })}

@@ -3,7 +3,12 @@ import { createPortal } from "react-dom";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { DocumentContext } from "../context/DocumentContext";
 import { KonfirmasiContext } from "../context/KonfirmasiContext";
-import { FaFileAlt, FaChevronDown, FaSearch, FaCalendarAlt } from "react-icons/fa";
+import {
+  FiCalendar,
+  FiChevronDown,
+  FiFileText,
+  FiSearch,
+} from "react-icons/fi";
 
 const ADMIN_UID = "By09HK5iw3dS8yBZ1OmMotw1TJC3";
 
@@ -141,7 +146,7 @@ function ArsipPage() {
           </label>
 
           <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-            <FaSearch className="text-blue-400 shrink-0" />
+            <FiSearch className="text-blue-400 shrink-0" />
 
             <input
               type="text"
@@ -161,7 +166,7 @@ function ArsipPage() {
             </label>
 
             <div className="relative flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaFileAlt className="text-blue-400 shrink-0" />
+              <FiFileText className="text-blue-400 shrink-0" />
 
               <select
                 value={filterSurat}
@@ -175,7 +180,7 @@ function ArsipPage() {
                 ))}
               </select>
 
-              <FaChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
+              <FiChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
             </div>
           </div>
 
@@ -185,7 +190,7 @@ function ArsipPage() {
             </label>
 
             <div className="relative flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaFileAlt className="text-blue-400 shrink-0" />
+              <FiFileText className="text-blue-400 shrink-0" />
 
               <select
                 value={filterFile}
@@ -199,7 +204,7 @@ function ArsipPage() {
                 ))}
               </select>
 
-              <FaChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
+              <FiChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
             </div>
           </div>
 
@@ -209,7 +214,7 @@ function ArsipPage() {
             </label>
 
             <div className="relative flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaCalendarAlt className="text-blue-400 shrink-0" />
+              <FiCalendar className="text-blue-400 shrink-0" />
 
               <select
                 value={filterBulan}
@@ -224,7 +229,7 @@ function ArsipPage() {
                 ))}
               </select>
 
-              <FaChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
+              <FiChevronDown className="text-gray-400 text-sm shrink-0 pointer-events-none" />
             </div>
           </div>
 

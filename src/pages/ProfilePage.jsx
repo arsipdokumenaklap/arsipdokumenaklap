@@ -9,16 +9,16 @@ import {
   EmailAuthProvider,
 } from "firebase/auth";
 import {
-  FaUser,
-  FaIdBadge,
-  FaBriefcase,
-  FaBuilding,
-  FaEnvelope,
-  FaLock,
-  FaEye,
-  FaEyeSlash,
-  FaCamera,
-} from "react-icons/fa";
+  FiBriefcase,
+  FiCamera,
+  FiCreditCard,
+  FiEye,
+  FiEyeOff,
+  FiLayers,
+  FiLock,
+  FiMail,
+  FiUser,
+} from "react-icons/fi";
 
 function Input({ icon: Icon, ...props }) {
   return (
@@ -300,7 +300,7 @@ function ProfilePage() {
                 className="absolute -bottom-1 -right-1 bg-blue-600 hover:bg-blue-700 text-white w-8 h-8 rounded-full flex items-center justify-center shadow transition"
                 aria-label="Ganti foto profil"
               >
-                <FaCamera size={13} />
+                <FiCamera size={13} />
               </button>
 
               <input
@@ -322,14 +322,14 @@ function ProfilePage() {
           <form onSubmit={handleSimpanProfil} className="space-y-4">
 
             <Input
-              icon={FaEnvelope}
+              icon={FiMail}
               type="email"
               value={user?.email || ""}
               disabled
             />
 
             <Input
-              icon={FaUser}
+              icon={FiUser}
               type="text"
               placeholder="Nama Lengkap *"
               value={form.nama}
@@ -337,7 +337,7 @@ function ProfilePage() {
             />
 
             <Input
-              icon={FaIdBadge}
+              icon={FiCreditCard}
               type="text"
               placeholder="NIP *"
               value={form.nip}
@@ -345,7 +345,7 @@ function ProfilePage() {
             />
 
             <Input
-              icon={FaBriefcase}
+              icon={FiBriefcase}
               type="text"
               placeholder="Jabatan *"
               value={form.jabatan}
@@ -353,7 +353,7 @@ function ProfilePage() {
             />
 
             <Input
-              icon={FaBuilding}
+              icon={FiLayers}
               type="text"
               placeholder="Bidang"
               value={form.bidang}
@@ -389,7 +389,7 @@ function ProfilePage() {
           <form onSubmit={handleGantiPassword} className="space-y-4">
 
             <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaLock className="text-blue-400 shrink-0" />
+              <FiLock className="text-blue-400 shrink-0" />
               <input
                 type={showPass ? "text" : "password"}
                 placeholder="Password saat ini"
@@ -401,7 +401,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaLock className="text-blue-400 shrink-0" />
+              <FiLock className="text-blue-400 shrink-0" />
               <input
                 type={showPass ? "text" : "password"}
                 placeholder="Password baru (min. 6 karakter)"
@@ -413,7 +413,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-              <FaLock className="text-blue-400 shrink-0" />
+              <FiLock className="text-blue-400 shrink-0" />
               <input
                 type={showPass ? "text" : "password"}
                 placeholder="Ulangi password baru"
@@ -428,7 +428,7 @@ function ProfilePage() {
                 className="text-gray-400 hover:text-gray-600 shrink-0"
                 aria-label={showPass ? "Sembunyikan password" : "Tampilkan password"}
               >
-                {showPass ? <FaEyeSlash /> : <FaEye />}
+                {showPass ? <FiEyeOff /> : <FiEye />}
               </button>
             </div>
 

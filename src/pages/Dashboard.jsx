@@ -15,17 +15,15 @@ import {
   Cell,
 } from "recharts";
 import {
-  FaFileAlt,
-  FaCalendarCheck,
-  FaCalendarWeek,
-  FaFilePdf,
-  FaFileWord,
-  FaFileExcel,
-  FaFilePowerpoint,
-  FaArrowUp,
-  FaArrowDown,
-  FaChevronRight,
-} from "react-icons/fa";
+  FiArrowDown,
+  FiArrowUp,
+  FiCalendar,
+  FiCheckSquare,
+  FiChevronRight,
+  FiFileText,
+  FiGrid,
+  FiMonitor,
+} from "react-icons/fi";
 
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
@@ -35,10 +33,10 @@ const WARNA_KATEGORI = [
 ];
 
 const JENIS_FILE = [
-  { label: "PDF", icon: FaFilePdf, teks: "text-red-500", bar: "bg-red-500" },
-  { label: "Word", icon: FaFileWord, teks: "text-blue-500", bar: "bg-blue-500" },
-  { label: "Excel", icon: FaFileExcel, teks: "text-green-600", bar: "bg-green-600" },
-  { label: "PowerPoint", icon: FaFilePowerpoint, teks: "text-orange-500", bar: "bg-orange-500" },
+  { label: "PDF", icon: FiFileText, teks: "text-red-500", bar: "bg-red-500" },
+  { label: "Word", icon: FiFileText, teks: "text-blue-500", bar: "bg-blue-500" },
+  { label: "Excel", icon: FiGrid, teks: "text-green-600", bar: "bg-green-600" },
+  { label: "PowerPoint", icon: FiMonitor, teks: "text-orange-500", bar: "bg-orange-500" },
 ];
 
 // Ambil tanggal upload: utamanya dari createdAt (Firestore), cadangan dari teks "dd/mm/yyyy"
@@ -150,7 +148,7 @@ function Dashboard() {
     const naik = persen >= 0;
     tren = (
       <span className={`inline-flex items-center gap-1 font-medium ${naik ? "text-green-600" : "text-red-500"}`}>
-        {naik ? <FaArrowUp size={10} /> : <FaArrowDown size={10} />}
+        {naik ? <FiArrowUp size={10} /> : <FiArrowDown size={10} />}
         {Math.abs(persen)}% dari bulan lalu
       </span>
     );
@@ -185,7 +183,7 @@ function Dashboard() {
       {/* Kartu ringkasan */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
         <StatCard
-          icon={FaFileAlt}
+          icon={FiFileText}
           label="Total Dokumen"
           nilai={total}
           catatan={<span className="text-gray-400">Seluruh arsip tersimpan</span>}
@@ -194,7 +192,7 @@ function Dashboard() {
           delay={100}
         />
         <StatCard
-          icon={FaCalendarCheck}
+          icon={FiCheckSquare}
           label="Upload Bulan Ini"
           nilai={r.bulanIni}
           catatan={tren}
@@ -203,7 +201,7 @@ function Dashboard() {
           delay={170}
         />
         <StatCard
-          icon={FaCalendarWeek}
+          icon={FiCalendar}
           label="7 Hari Terakhir"
           nilai={r.mingguIni}
           catatan={<span className="text-gray-400">Dokumen baru minggu ini</span>}
@@ -317,7 +315,7 @@ function Dashboard() {
               onClick={() => navigate("/arsip")}
               className="text-sm font-medium text-blue-600 hover:text-blue-800 inline-flex items-center gap-1 transition"
             >
-              Lihat semua <FaChevronRight size={10} />
+              Lihat semua <FiChevronRight size={10} />
             </button>
           }
         >

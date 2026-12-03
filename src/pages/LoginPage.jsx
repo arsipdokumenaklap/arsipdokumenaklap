@@ -3,13 +3,13 @@ import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/aut
 import { auth } from "../firebase";
 import { useNavigate } from "react-router-dom";
 import {
-  FaEnvelope,
-  FaLock,
-  FaEye,
-  FaEyeSlash,
-  FaMoon,
-  FaSun,
-} from "react-icons/fa";
+  FiEye,
+  FiEyeOff,
+  FiLock,
+  FiMail,
+  FiMoon,
+  FiSun,
+} from "react-icons/fi";
 import { TemaContext } from "../context/TemaContext";
 import { KonfirmasiContext } from "../context/KonfirmasiContext";
 
@@ -225,10 +225,7 @@ function LoginPage() {
         .lp-malam {
           position: absolute;
           inset: 0;
-          background:
-            radial-gradient(620px 420px at 18% 92%, rgba(6, 182, 212, 0.24), transparent 65%),
-            radial-gradient(720px 520px at 92% 8%, rgba(168, 85, 247, 0.26), transparent 60%),
-            linear-gradient(160deg, #04051a 0%, #0a0b2e 55%, #170a3d 100%);
+          background: linear-gradient(160deg, #0a1220 0%, #0d1726 55%, #101b2e 100%);
           opacity: 0;
           transition: opacity 1.1s ease;
           pointer-events: none;
@@ -271,7 +268,7 @@ function LoginPage() {
           position: absolute;
           inset: -3rem;
           border-radius: 9999px;
-          background: radial-gradient(circle, rgba(200, 210, 255, 0.22) 0%, transparent 65%);
+          background: radial-gradient(circle, rgba(200, 210, 255, 0.10) 0%, transparent 65%);
         }
         .lp-bulan {
           position: absolute;
@@ -282,7 +279,7 @@ function LoginPage() {
           border-radius: 9999px;
           /* sabit bulan: bayangan yang digeser membentuk bulan sabit */
           box-shadow: -1rem 0.55rem 0 0 #fef3c7;
-          filter: drop-shadow(0 0 12px rgba(254, 243, 199, 0.6)) drop-shadow(0 0 36px rgba(170, 180, 255, 0.35));
+          
         }
 
         /* bintang berkedip, hanya terlihat saat malam */
@@ -302,7 +299,7 @@ function LoginPage() {
           position: absolute;
           border-radius: 9999px;
           background: #ffffff;
-          box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+          
           animation: lp-kedip ease-in-out infinite;
         }
 
@@ -332,7 +329,7 @@ function LoginPage() {
           transition: opacity 1.1s ease;
         }
         .lp-awan-siang { filter: drop-shadow(0 7px 10px rgba(20, 60, 160, 0.22)); }
-        .lp-awan-malam { opacity: 0; filter: drop-shadow(0 0 12px rgba(150, 160, 255, 0.18)); }
+        .lp-awan-malam { opacity: 0; }
         .dark .lp-awan-siang { opacity: 0; }
         .dark .lp-awan-malam { opacity: 1; }
 
@@ -344,51 +341,39 @@ function LoginPage() {
 
         /* ===== Panel kanan & latar saat mode gelap ===== */
         .lp-root, .lp-kanan { transition: background-color 0.5s ease, color 0.5s ease; }
-        .dark .lp-root { background: #05060f !important; color-scheme: dark; }
+        .dark .lp-root { background: #0b0f14 !important; color-scheme: dark; }
         .dark .lp-kanan {
-          background-color: #05060f !important;
-          background-image:
-            radial-gradient(520px 360px at 85% 0%, rgba(99, 102, 241, 0.20), transparent 65%),
-            radial-gradient(460px 360px at 10% 100%, rgba(6, 182, 212, 0.14), transparent 65%);
-          color: #e6eaff;
+          background-color: #0b0f14 !important;
+          color: #e5e9f0;
         }
-        .dark .lp-kanan h2 { color: #f5f7ff; text-shadow: 0 0 20px rgba(99, 102, 241, 0.65); }
-        .dark .lp-kanan .text-gray-500 { color: #909cd6 !important; }
-        .dark .lp-kanan .text-gray-400 { color: #7783bb !important; }
-        .dark .lp-kanan .text-blue-400 { color: #67e8f9 !important; }
-        .dark .lp-kanan .text-blue-600 { color: #7dd3fc !important; }
+        .dark .lp-kanan h2 { color: #f3f6fa; }
+        .dark .lp-kanan .text-gray-500 { color: #94a3b8 !important; }
+        .dark .lp-kanan .text-gray-400 { color: #7b8aa0 !important; }
+        .dark .lp-kanan .text-blue-400 { color: #7ab0ff !important; }
+        .dark .lp-kanan .text-blue-600 { color: #7ab0ff !important; }
         .dark .lp-kanan .lp-field {
-          background: #070b22 !important;
-          border-color: rgba(99, 112, 255, 0.45) !important;
+          background: #0c121a !important;
+          border-color: #263243 !important;
         }
         .dark .lp-kanan .lp-field:focus-within {
-          background: #070b22 !important;
-          box-shadow: 0 0 0 2px #22d3ee, 0 0 18px rgba(34, 211, 238, 0.45) !important;
+          background: #0c121a !important;
+          box-shadow: 0 0 0 2px #3b82f6 !important;
         }
-        .dark .lp-kanan input, .dark .lp-kanan select { color: #e6eaff; }
-        .dark .lp-kanan input::placeholder { color: #66729f; }
-        .dark .lp-kanan select option { background: #0b1030; color: #e6eaff; }
+        .dark .lp-kanan input, .dark .lp-kanan select { color: #e5e9f0; }
+        .dark .lp-kanan input::placeholder { color: #64748b; }
         .dark .lp-kanan input:-webkit-autofill {
-          -webkit-text-fill-color: #e6eaff;
-          box-shadow: 0 0 0 1000px #070b22 inset;
+          -webkit-text-fill-color: #e5e9f0;
+          box-shadow: 0 0 0 1000px #0c121a inset;
         }
-        /* tombol Login menyala */
-        .dark .lp-kanan button[type="submit"] {
-          background-image: linear-gradient(135deg, #2563eb, #7c3aed);
-          box-shadow: 0 0 18px rgba(99, 102, 241, 0.6);
-        }
-        .dark .lp-kanan button[type="submit"]:hover:not(:disabled) {
-          filter: brightness(1.15);
-          box-shadow: 0 0 28px rgba(124, 92, 255, 0.85);
-        }
-        /* kartu logo tetap putih, diberi cahaya neon */
-        .dark .lp-logo-kartu { box-shadow: 0 0 44px rgba(99, 102, 241, 0.6); }
+        .dark .lp-kanan button[type="submit"] { background-color: #2f6fe0; }
+        .dark .lp-kanan button[type="submit"]:hover:not(:disabled) { background-color: #3b7bf0; }
+        .dark .lp-logo-kartu { box-shadow: none; }
 
         /* tombol mode gelap/terang */
         .lp-tema-btn { background: #ffffff; color: #1e3a8a; border: 1px solid #dbeafe; }
         .lp-tema-ikon { background: #eff6ff; color: #2563eb; }
-        .dark .lp-tema-btn { background: #0b1030; color: #e6eaff; border-color: rgba(99, 112, 255, 0.6); box-shadow: 0 0 18px rgba(79, 70, 229, 0.5); }
-        .dark .lp-tema-ikon { background: rgba(99, 102, 241, 0.25); color: #fcd34d; }
+        .dark .lp-tema-btn { background: #111821; color: #e5e9f0; border-color: #263243; box-shadow: none; }
+        .dark .lp-tema-ikon { background: #1a2330; color: #fcd34d; }
 
         @media (prefers-reduced-motion: reduce) {
           .lp-salju { animation: none; opacity: 0.35; }
@@ -409,7 +394,7 @@ function LoginPage() {
         aria-label={gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
       >
         <span className="lp-tema-ikon w-8 h-8 rounded-full flex items-center justify-center">
-          {gelap ? <FaSun /> : <FaMoon />}
+          {gelap ? <FiSun /> : <FiMoon />}
         </span>
         {gelap ? "Mode Terang" : "Mode Gelap"}
       </button>
@@ -548,7 +533,7 @@ function LoginPage() {
               </label>
 
               <div className="lp-field flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-                <FaEnvelope className="text-blue-400 shrink-0" />
+                <FiMail className="text-blue-400 shrink-0" />
                 <input
                   type="email"
                   placeholder="Masukkan Email"
@@ -566,7 +551,7 @@ function LoginPage() {
               </label>
 
               <div className="lp-field flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-lg px-3 focus-within:ring-2 focus-within:ring-blue-500 focus-within:bg-white transition">
-                <FaLock className="text-blue-400 shrink-0" />
+                <FiLock className="text-blue-400 shrink-0" />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="6 karakter atau lebih"
@@ -581,7 +566,7 @@ function LoginPage() {
                   className="text-gray-400 hover:text-gray-600 shrink-0"
                   aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                 >
-                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
               </div>
             </div>
