@@ -21,6 +21,7 @@ const JENIS_SURAT = [
   "SPJ Perdin",
   "SPJ Makan-Minum",
   "SPJ Honorarium",
+  "SPJ Cetak",
   "Surat Pengantar",
   "Surat Cuti",
   "Dokumen Lainnya"

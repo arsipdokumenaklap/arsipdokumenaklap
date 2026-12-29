@@ -1,5 +1,6 @@
 import { useState, useContext, useRef } from "react";
 import {
+  FiAlertTriangle,
   FiCheckCircle,
   FiChevronDown,
   FiEdit3,
@@ -21,6 +22,7 @@ const JENIS_SURAT = [
   "SPJ Perdin",
   "SPJ Makan-Minum",
   "SPJ Honorarium",
+  "SPJ Cetak",
   "Surat Pengantar",
   "Surat Cuti",
   "Dokumen Lainnya"
@@ -84,8 +86,11 @@ function watermarkTahun(tahun, rgb, opasitas) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+// nama dibandingkan tanpa peduli huruf besar/kecil dan spasi berlebih
+const normalisasiNama = (t) => String(t || "").trim().replace(/\s+/g, " ").toLowerCase();
+
 function UploadPage() {
-  const { documents } = useContext(DocumentContext);
+  const { documents, sampah } = useContext(DocumentContext);
   const { mulaiUpload } = useContext(UploadContext);
   const konfirmasi = useContext(KonfirmasiContext);
   // tahun anggaran aktif, ditampilkan sebagai watermark di kotak upload
@@ -99,6 +104,16 @@ function UploadPage() {
   const [jenisFile, setJenisFile] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [sedangDrag, setSedangDrag] = useState(false);
+
+  // nama surat yang sama dengan dokumen yang sudah ada di tahun anggaran ini
+  const kunciNama = normalisasiNama(namaSurat);
+  const namaKembar = kunciNama
+    ? documents.find((d) => normalisasiNama(d.nama) === kunciNama)
+    : null;
+  const kembarDiSampah =
+    kunciNama && !namaKembar
+      ? sampah.find((d) => normalisasiNama(d.nama) === kunciNama)
+      : null;
 
   const jenisFileTerpilih = JENIS_FILE.find((j) => j.label === jenisFile);
   const IkonJenisFile = jenisFileTerpilih?.icon || FiFileText;
@@ -155,7 +170,7 @@ function UploadPage() {
     setSedangDrag(true);
   };
 
-  const handleUpload = () => {
+  const handleUpload = async () => {
     if (!namaSurat.trim())
       return konfirmasi.info("Nama surat belum diisi", "Masukkan nama surat terlebih dahulu.", "peringatan");
     if (!jenisSurat)
@@ -167,6 +182,19 @@ function UploadPage() {
 
     const pesanError = cekFile(selectedFile);
     if (pesanError) return konfirmasi.info("File tidak bisa dipakai", pesanError, "peringatan");
+
+    // peringatan kalau nama surat sudah dipakai dokumen lain di tahun ini
+    if (namaKembar) {
+      const ya = await konfirmasi({
+        tipe: "peringatan",
+        judul: "Nama surat sudah ada",
+        pesan: `Di arsip TA ${tahun} sudah ada dokumen dengan nama yang sama (${namaKembar.kategori || "-"}, ${namaKembar.tanggal || "-"}). Tetap upload sebagai dokumen baru?`,
+        detail: namaSurat.trim(),
+        catatan: "Sebaiknya ganti nama agar dokumen mudah dibedakan.",
+        tombolYa: "Ya, Tetap Upload",
+      });
+      if (!ya) return;
+    }
 
     // upload berjalan di latar belakang (lihat panel di pojok kanan bawah)
     mulaiUpload({
@@ -233,6 +261,28 @@ function UploadPage() {
                   className="w-full bg-transparent p-3 outline-none"
                 />
               </div>
+
+              {(namaKembar || kembarDiSampah) && (
+                <div
+                  role="alert"
+                  className="mt-2 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+                >
+                  <FiAlertTriangle className="mt-0.5 shrink-0" />
+                  <p>
+                    {namaKembar ? (
+                      <>
+                        <b>Nama surat sudah ada</b> di arsip TA {tahun} ({namaKembar.kategori || "-"}, {namaKembar.tanggal || "-"}).
+                        Ganti nama agar tidak double.
+                      </>
+                    ) : (
+                      <>
+                        <b>Nama ini ada di Sampah</b> (TA {tahun}). Kalau dokumen itu yang dicari,
+                        pulihkan dari menu Sampah, atau ganti nama bila ini dokumen baru.
+                      </>
+                    )}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
